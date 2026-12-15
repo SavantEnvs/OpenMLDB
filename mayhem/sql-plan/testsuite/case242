@@ -1,0 +1,3 @@
+select int(1) as f1, bigint(2) as f2, float(1) as f3,
+double(1) as f4, bool(1) as f5, timestamp(1590115420000) as f6,
+string(1) as f7 from t1;

@@ -1,0 +1,2 @@
+SELECT t1.id, t1.name, t2.score FROM t1 LAST JOIN t2 ORDER BY t2.std_ts
+ON t1.id = t2.id AND t1.ctime BETWEEN timestamp("2021-01-01") AND timestamp("2021-01-30");

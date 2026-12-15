@@ -1,0 +1,9 @@
+project: savantenvs/OpenMLDB
+target: row-view
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/row-view/testsuite
+cmds:
+  - cmd: /mayhem/fuzz_row_view
+    libfuzzer: true
+    timeout: 10

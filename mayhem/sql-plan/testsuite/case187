@@ -1,0 +1,6 @@
+select col1, col2, case col2
+when 'aa' then 'apple'
+when 'bb' then NULL
+when 'cc' then 'cake'
+else 'nothing'
+end as case_f1 from t1;

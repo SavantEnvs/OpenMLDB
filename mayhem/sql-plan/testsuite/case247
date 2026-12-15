@@ -1,0 +1,4 @@
+select id,
+int(c1) as int_c1, int(c2) as int_c2, int(c3) as int_c3, int(c4) as int_c4,
+int(c5) as int_c5, int(c6) as int_c6, int(c8) as int_c8, int(c9) as int_c9, int(c10) as int_c10
+from t1;

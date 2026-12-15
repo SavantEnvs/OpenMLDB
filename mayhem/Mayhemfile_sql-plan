@@ -1,0 +1,9 @@
+project: savantenvs/OpenMLDB
+target: sql-plan
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/sql-plan/testsuite
+cmds:
+  - cmd: /mayhem/fuzz_sql_plan
+    libfuzzer: true
+    timeout: 10

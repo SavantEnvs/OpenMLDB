@@ -1,0 +1,6 @@
+select
+col1,
+case col1 when 1 then "abc" else 12 end as out1,
+case when col2 > 10 then 7.0 else 100 end as out2,
+case when col2 > 10 then col3 else 100 end as out3,
+from t1;

@@ -1,0 +1,1 @@
+select t2.c1,t2.c2,{2}.c3,t1.c4 from t1 last join t2 ORDER BY t2.c4 on t1.c1=t2.c1  last join {2} on t1.c1 = {2}.c1;

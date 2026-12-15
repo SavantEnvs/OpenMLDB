@@ -1,0 +1,1 @@
+select t1.c1 & t1.c4 as r1, t1.c2 | t1.c4 as r2, t1.c3 ^ t1.c4 as r3, ~ t1.c4 as r4 from t1;

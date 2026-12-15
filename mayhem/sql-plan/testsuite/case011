@@ -1,0 +1,2 @@
+select t1.c1,sum(t2.c3) as v1 from t1 last join t2 ORDER BY t2.c3 on t1.c1=t2.c1 and t1.c2 =
+t2.c2 group by t1.c1;

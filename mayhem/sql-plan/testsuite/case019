@@ -1,0 +1,2 @@
+SELECT id, c1, c6, c7, count(id) OVER w1 as w1_cnt, distinct_count(id) OVER w1 as w1_dis_cnt FROM t1 WINDOW
+w1 AS (UNION (select 0 as id, x1 as c1, x6 as c6, x7 as c7 from t2) as t2 PARTITION BY c1 ORDER BY c7 ROWS BETWEEN 400000 PRECEDING AND CURRENT ROW);

@@ -1,0 +1,1 @@
+select col0, sum(col1) over w as s from t1 window w as (partition by col0 order by ts rows between 2147483647 preceding and current row);

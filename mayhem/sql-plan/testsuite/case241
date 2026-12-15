@@ -1,0 +1,3 @@
+select cast(c2 as int) as f1, cast(c1+c2 as bigint) as f2, cast(c1 as float) as f3,
+cast(c1 as double) as f4, cast(c1 as bool) as f5, cast(c5 as timestamp) as f6,
+cast(c1 as string) as f7 from t1;

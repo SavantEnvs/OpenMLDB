@@ -1,0 +1,5 @@
+DEPLOY deploy_t1 SELECT
+*
+FROM
+t1
+;

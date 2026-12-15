@@ -1,0 +1,9 @@
+project: savantenvs/OpenMLDB
+target: rpc-row
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/rpc-row/testsuite
+cmds:
+  - cmd: /mayhem/fuzz_rpc_row
+    libfuzzer: true
+    timeout: 10

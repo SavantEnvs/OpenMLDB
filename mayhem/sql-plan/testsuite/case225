@@ -1,0 +1,1 @@
+select d[0] t1.c1 as b1,d[0] t1.c2 as b2,d[0] t1.c3 as b3,d[0] t1.c4 as b4,d[0] t1.c5 as b5,d[0] t1.c6 as b6,d[0] t1.c7 as b7,d[0] t1.c8 as b8,d[0] t1.c9 as b9 from t1;

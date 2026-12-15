@@ -1,0 +1,3 @@
+select id, card_no, merchant_id, user, trx_time, crd_lst_isu_dte, merchant_nbr, std_ts, username from t1
+last join t2 order by t2.crd_lst_isu_dte on t1.merchant_id = t2.merchant_nbr and t1.trx_time >= t2.crd_lst_isu_dte
+last join {2} order by {2}.std_ts on t1.user = {2}.username;

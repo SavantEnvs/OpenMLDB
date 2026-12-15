@@ -1,0 +1,1 @@
+select col0, cast(col2 as string) as s, case when col1 > 3 then 'a' else 'b' end as c, ifnull(col0, 'n') as n from t1 limit 3;

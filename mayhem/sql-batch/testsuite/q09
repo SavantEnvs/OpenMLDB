@@ -1,0 +1,1 @@
+select col0, distinct_count(col1) over w as d from t1 window w as (partition by col0 order by ts rows_range between 1000 preceding and current row maxsize 3 exclude current_row);
