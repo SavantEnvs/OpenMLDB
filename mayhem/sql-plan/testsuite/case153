@@ -1,0 +1,1 @@
+SELECT id, c1, c6+1.0 as f1, c7, year(c7) as f2 FROM t1 LIMIT 10;

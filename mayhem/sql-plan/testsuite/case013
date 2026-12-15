@@ -1,0 +1,11 @@
+select
+reqId as reqId_75,
+max(`fWatchedTimeLen`) over bo_hislabel_zUserId_uUserId_ingestionTime_1s_172801s_100 as bo_hislabel_fWatchedTimeLen_multi_max_74,
+avg(`fWatchedTimeLen`) over bo_hislabel_zUserId_uUserId_ingestionTime_1s_172801s_100 as bo_hislabel_fWatchedTimeLen_multi_avg_75
+from
+(
+select `eventTime` as `ingestionTime`, `zUserId` as `zUserId`, `uUserId` as `uUserId`, timestamp('2019-07-18 09:20:20') as `nRequestTime`, double(0) as `fWatchedTimeLen`, reqId from `flattenRequest`
+)
+window bo_hislabel_zUserId_uUserId_ingestionTime_1s_172801s_100 as (
+UNION (select `ingestionTime`, `zUserId`, `uUserId`, `nRequestTime`, `fWatchedTimeLen`, '' as reqId from `bo_hislabel`)
+partition by `zUserId`,`uUserId` order by `ingestionTime` rows_range between 172800999 preceding and 1s preceding MAXSIZE 100 INSTANCE_NOT_IN_WINDOW);

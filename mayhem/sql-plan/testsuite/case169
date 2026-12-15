@@ -1,0 +1,1 @@
+insert into t1 (c1,c2,c3) values(NULL,1590738989000L);

@@ -1,0 +1,41 @@
+select * from
+(
+select
+`instanceKey` as instanceKey_1,
+`eventTime` as behaviourTable_eventTime_original_0,
+`instanceKey` as behaviourTable_instanceKey_original_1,
+`_i_rank` as behaviourTable__i_rank_original_14,
+`browser` as behaviourTable_browser_original_15,
+`browser_version` as behaviourTable_browser_version_original_16,
+`ip` as behaviourTable_ip_original_17,
+`itemId` as behaviourTable_itemId_original_18,
+`mcuid` as behaviourTable_mcuid_original_19,
+`platform` as behaviourTable_platform_original_20,
+`query` as behaviourTable_query_original_21,
+`rank` as behaviourTable_rank_original_22
+from
+`behaviourTable`
+)
+as out0
+last join
+(
+select
+`behaviourTable`.`instanceKey` as instanceKey_3,
+`feedbackTable_instanceKey`.`actionValue` as feedbackTable_actionValue_multi_direct_2,
+`adinfo_id`.`I_brand_id` as adinfo_I_brand_id_multi_direct_3,
+`adinfo_id`.`I_deal_record` as adinfo_I_deal_record_multi_direct_4,
+`adinfo_id`.`I_discount` as adinfo_I_discount_multi_direct_5,
+`adinfo_id`.`I_min_price` as adinfo_I_min_price_multi_direct_6,
+`adinfo_id`.`I_msrp` as adinfo_I_msrp_multi_direct_7,
+`adinfo_id`.`I_price_difference` as adinfo_I_price_difference_multi_direct_8,
+`adinfo_id`.`I_series_id` as adinfo_I_series_id_multi_direct_9,
+`adinfo_id`.`I_weight` as adinfo_I_weight_multi_direct_10,
+`adinfo_id`.`ingestionTime` as adinfo_ingestionTime_multi_direct_11,
+`adinfo_id`.`item_ts` as adinfo_item_ts_multi_direct_12,
+`feedbackTable_instanceKey`.`rank` as feedbackTable_rank_multi_direct_13
+from
+`behaviourTable` last join `feedbackTable` as `feedbackTable_instanceKey` on `behaviourTable`.`instanceKey` = `feedbackTable_instanceKey`.`instanceKey`
+last join `adinfo` as `adinfo_id` on `behaviourTable`.`itemId` = `adinfo_id`.`id`
+)
+as out1
+on out0.instanceKey_1 = out1.instanceKey_3;

@@ -1,0 +1,16 @@
+DEPLOY deploy_t1 SELECT
+t1.c1,
+t1.c2,
+t2.c4,
+{2}.c4
+FROM
+t1
+LAST JOIN
+t2
+ORDER BY t2.c4
+ON t1.c1 = t2.c1
+LAST JOIN
+{2}
+ORDER BY {2}.c4
+ON t1.c1 = {2}.c1
+;

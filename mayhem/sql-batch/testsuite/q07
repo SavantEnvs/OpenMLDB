@@ -1,0 +1,1 @@
+select col0, substr(col0, 1, 2) as s, concat(col0, 'x') as c, year(ts) as y, abs(col1) as a from t1 where col1 > 2;

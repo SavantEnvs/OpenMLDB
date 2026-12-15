@@ -1,0 +1,3 @@
+create table {auto} (
+__c1 string, __c3 int, __ts bigint,
+index(key=__c1, ts=__ts));

@@ -1,0 +1,4 @@
+create table {auto} (
+c1 string, c3 int, c4 bigint, c5 float, c6 double, c7 timestamp, c8 date,
+index(key=(c3), ttl=(10m,10), ttl_type=absorlat),
+index(key=(c4), ts=c4, ttl=(10m,10), ttl_type=absorlat));

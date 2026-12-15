@@ -1,0 +1,1 @@
+SELECT id, c1, c6, c7 FROM t1;

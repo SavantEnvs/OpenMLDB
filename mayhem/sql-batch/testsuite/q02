@@ -1,0 +1,1 @@
+select col0, max(col3) over w as m from t1 window w as (partition by col0 order by ts rows_range between 3s preceding and current row);

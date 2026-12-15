@@ -1,0 +1,2 @@
+SELECT id, c1, c6, c7,  min(c6) OVER w1 as w1_c6_min, count(id) OVER w1 as w1_cnt FROM t1 WINDOW
+w1 AS (PARTITION BY t1.c1 ORDER BY t1.c7 ROWS BETWEEN 2 PRECEDING AND CURRENT ROW);

@@ -1,0 +1,2 @@
+SELECT t1.k1 as id, c1, c2, c3, c4, c5, c6
+FROM t1 last join t2 order by t2.k2 on t1.k1 = t2.k1 and not isnull(t1.c3);

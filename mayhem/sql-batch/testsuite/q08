@@ -1,0 +1,1 @@
+select col0, lag(col1, 1) over w as l, avg(col3) over w as a from t1 window w as (union t2 partition by col0 order by ts rows between 5 preceding and current row);

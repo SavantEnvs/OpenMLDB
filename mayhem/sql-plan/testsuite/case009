@@ -1,0 +1,13 @@
+select id,
+distinct_count(c1) over w1 as s1,
+distinct_count(c2) over w1 as s2,
+distinct_count(c3) over w1 as s3,
+distinct_count(c4) over w1 as s4,
+distinct_count(c5) over w1 as s5,
+distinct_count(c6) over w1 as s6,
+distinct_count(c7) over w1 as s7,
+distinct_count(c8) over w1 as s8,
+distinct_count(c9) over w1 as s9,
+distinct_count(c10) over w1 as s10
+from t1 window w1 as
+(PARTITION BY t1.pk ORDER BY t1.`ts` ROWS_RANGE BETWEEN 10d PRECEDING AND CURRENT ROW);

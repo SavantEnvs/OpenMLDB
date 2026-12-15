@@ -1,0 +1,1 @@
+select col1, nvl2(col2, col1 * col1, col1 + 1) as e1 from t1;

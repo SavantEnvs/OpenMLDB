@@ -1,0 +1,1 @@
+select cast(c8 as d[0]) as b1 from t1;

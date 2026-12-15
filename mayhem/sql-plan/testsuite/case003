@@ -1,0 +1,4 @@
+SELECT t1.id, t1.c1, t1.c2, t1.c3, t1.c4, t1.c7, t2.x1, t2.x7 as t1_x7, {2}.x2, {2}.x7 as t2_x7
+FROM t1
+last join t2 order by t2.x7 on t1.c1 = t2.x1 and t1.c7 - 10000 >= t2.x7
+last join {2} order by {2}.x7 on t1.c2 = {2}.x2 and t1.c7 - 10000 >= {2}.x7;

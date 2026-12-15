@@ -1,0 +1,3 @@
+select int(c1) as f1, bigint(c1+c2) as f2, float(c1) as f3,
+double(c1) as f4, bool(c1) as f5, timestamp(c5) as f6,
+string(c1) as f7 from t1;

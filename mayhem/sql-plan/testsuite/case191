@@ -1,0 +1,1 @@
+select col1,ifnull(col2,"abc") as e1 from t1;

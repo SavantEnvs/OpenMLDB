@@ -1,0 +1,1 @@
+select col0, count(col1) as c from t1 group by col0;

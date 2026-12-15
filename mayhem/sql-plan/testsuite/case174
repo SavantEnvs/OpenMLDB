@@ -1,0 +1,1 @@
+select id, - t1.c2 as b2,- t1.c3 as b3,- t1.c4 as b4,- t1.c5 as b5,- t1.c6 as b6,- t1.c9 as b9 from t1;

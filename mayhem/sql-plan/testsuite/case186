@@ -1,0 +1,4 @@
+select col1, col2, case col2
+when 'aa' then 'apple'
+else NULL
+end as case_f1 from t1;

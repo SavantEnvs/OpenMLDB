@@ -1,0 +1,8 @@
+select
+t1.c2 d[0] t2.c2 as b2,
+t1.c2 d[0] t2.c3 as b3,
+t1.c2 d[0] t2.c4 as b4,
+t1.c2 d[0] t2.c5 as b5,
+t1.c2 d[0] t2.c6 as b6,
+t1.c2 d[0] t2.c9 as b9
+FROM t1 last join t2 ORDER BY t2.c7 on t1.id=t2.id;

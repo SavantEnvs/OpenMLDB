@@ -1,0 +1,7 @@
+create table {auto} (
+c1 string, c3 int, c4 bigint, c5 float, c6 double, c7 timestamp, c8 date,
+index(key=(c3),ts=c4))
+options (
+replicanum = 3,
+distribution = [ ('{tb_endpoint_0}', ['{tb_endpoint_1}'])]
+);

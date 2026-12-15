@@ -1,0 +1,16 @@
+select id, c1, c2, c3, c4, c6, c7, cur_hour, today
+, w1_sum_c6, w1_max_c6, w1_min_c6, w1_avg_c6, w1_cnt_c6
+, t1.rid as t1_rid, t2.rid as t2_rid
+from
+(
+select id, c1, c2, c3, c4, c6, c7, hour(c7) as cur_hour, day(c7) as today
+, sum(c6) over w1 as w1_sum_c6
+, max(c6) over w1 as w1_max_c6
+, min(c6) over w1 as w1_min_c6
+, avg(c6) over w1 as w1_avg_c6
+, count(c6) over w1 as w1_cnt_c6
+from t1
+window w1 as (PARTITION BY t1.c1 ORDER BY t1.c7 ROWS_RANGE BETWEEN 10d PRECEDING AND CURRENT ROW)
+) as w_out last join t2 as t1 order by t1.x7 on w_out.c1 = t1.x1 and w_out.c7 - 10000 >= t1.x7
+last join t2 as t2 order by t2.x7 on w_out.c2 = t2.x2 and w_out.c7 - 10000 >= t2.x7
+;
